@@ -497,3 +497,51 @@ document.querySelectorAll('[data-photo-rotator]').forEach((image) => {
     image.src = slides[current];
   }, 2000);
 });
+
+const gorroDialog = document.querySelector('#gorro-dialog');
+if (gorroDialog) {
+  const dialogImage = gorroDialog.querySelector('[data-gorro-dialog-image]');
+  const dialogTitle = gorroDialog.querySelector('[data-gorro-dialog-title]');
+  const closeButton = gorroDialog.querySelector('[data-gorro-close]');
+  const orderLinks = [...gorroDialog.querySelectorAll('[data-gorro-city]')];
+  const gorroTriggers = document.querySelectorAll('[data-gorro-open]');
+
+  if (typeof gorroDialog.showModal !== 'function'
+    || !dialogImage
+    || !dialogTitle
+    || !closeButton
+    || orderLinks.length !== whatsappCities.length
+    || !gorroTriggers.length) {
+    throw new Error('La ventana de detalle de gorros está incompleta o no es compatible.');
+  }
+
+  gorroTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const { gorroName: name, gorroImage: imageSrc } = trigger.dataset;
+      if (!name || !imageSrc) {
+        throw new Error('La tarjeta de gorro necesita nombre e imagen.');
+      }
+
+      dialogTitle.textContent = name;
+      dialogImage.src = imageSrc;
+      dialogImage.alt = `Foto ampliada de ${name}`;
+      orderLinks.forEach((link) => {
+        const branch = whatsappCities.find(([city]) => city === link.dataset.gorroCity);
+        if (!branch) {
+          throw new Error('Un botón de pedido de gorro no tiene una sucursal válida.');
+        }
+        const [city, phone] = branch;
+        const message = `Hola, quiero pedir el ${name} en ${city}`;
+        link.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+        link.setAttribute('aria-label', `Pedir ${name} en ${city}`);
+      });
+
+      gorroDialog.showModal();
+    });
+  });
+
+  closeButton.addEventListener('click', () => gorroDialog.close());
+  gorroDialog.addEventListener('click', (event) => {
+    if (event.target === gorroDialog) gorroDialog.close();
+  });
+}
