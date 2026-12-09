@@ -17,6 +17,12 @@ if (boton && menu) {
   });
 }
 
+// 1.1. Promoción navideña de la página de inicio
+const holidayPopup = document.querySelector('.holiday-popup');
+if (holidayPopup && typeof holidayPopup.showModal === 'function') {
+  holidayPopup.showModal();
+}
+
 // 2. Botones de salto: llevan al modelo indicado en data-go
 document.querySelectorAll('[data-go]').forEach((b) => {
   b.addEventListener('click', () => {
