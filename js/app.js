@@ -23,6 +23,18 @@ if (holidayPopup && typeof holidayPopup.showModal === 'function') {
   holidayPopup.showModal();
 }
 
+// 1.2. Control de sonido del video navideño
+const holidayVideo = document.getElementById('holiday-video');
+const holidaySoundButton = document.querySelector('.holiday-video__sound');
+if (holidayVideo && holidaySoundButton) {
+  holidaySoundButton.addEventListener('click', () => {
+    holidayVideo.muted = !holidayVideo.muted;
+    const unmuted = !holidayVideo.muted;
+    holidaySoundButton.setAttribute('aria-pressed', String(unmuted));
+    holidaySoundButton.setAttribute('aria-label', unmuted ? 'Silenciar video' : 'Activar sonido');
+  });
+}
+
 // 2. Botones de salto: llevan al modelo indicado en data-go
 document.querySelectorAll('[data-go]').forEach((b) => {
   b.addEventListener('click', () => {

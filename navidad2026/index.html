@@ -21,8 +21,8 @@
     <a class="skip" href="#main">Saltar al contenido</a>
     <header>
         <div class="wrap nav">
-            <a href="../" aria-label="RUGE Style Medic, inicio"><img src="../img/logo.png"
-                    alt="RUGE Style Medic" width="165" height="44"></a>
+            <a href="../" aria-label="RUGE Style Medic, inicio"><img src="../img/logo.png" alt="RUGE Style Medic"
+                    width="165" height="44"></a>
             <ul id="menu">
                 <li><a href="/catalogo/">Catálogo</a></li>
                 <li><a href="/mujer/">Mujer</a></li>
@@ -46,6 +46,11 @@
     </header>
     <main id="main">
         <section class="holiday-hero">
+            <div class="holiday-hero__photos" aria-hidden="true">
+                <img src="../img/navidad1.PNG" alt="">
+                <img src="../img/navidad2.PNG" alt="">
+                <img src="../img/navidad3.PNG" alt="">
+            </div>
             <div class="holiday-hero__content">
                 <p class="holiday-hero__eyebrow">RUGE STYLE MEDIC · 2026</p>
                 <h1>Colección navideña</h1>
@@ -53,6 +58,76 @@
                 <a class="btn" href="/catalogo/">Explorar catálogo</a>
             </div>
         </section>
+        <section class="holiday-video" aria-label="Video de la colección navideña">
+            <h2>Vive la magia de la Navidad con RUGE</h2>
+            <div class="holiday-video__player">
+                <video id="holiday-video" src="../videos/navidad2026.mp4" autoplay muted loop playsinline
+                    preload="metadata"></video>
+                <button class="holiday-video__sound" type="button" aria-label="Activar sonido"
+                    aria-controls="holiday-video">
+                    <svg class="holiday-video__sound-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M11 5 6.8 8.5H3v7h3.8L11 19V5Z" fill="currentColor"></path>
+                        <path class="holiday-video__mute-line" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round"></path>
+                        <path class="holiday-video__sound-waves" d="M15 8.5a5 5 0 0 1 0 7m2.5-9.5a8.5 8.5 0 0 1 0 12"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" hidden></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+        <section class="cg" id="gorros-navidenos">
+            <div class="wrap">
+                <div class="sh">
+                    <h2>Gorros navideños</h2>
+                </div>
+                <ul class="gr gorros-grid">
+                    <li class="gorro-card">
+                        <button class="gorro-card-trigger" type="button" data-gorro-open
+                            data-gorro-name="Gorro navideño Gatos" data-gorro-image="../img/gorro25.jpeg"
+                            aria-label="Ver detalle de Gorro navideño Gatos">
+                            <span class="im"><img src="../img/gorro25.jpeg"
+                                    alt="Gorro navideño negro con diseño de gatos" loading="lazy"></span>
+                            <b>Gorro navideño Gatos</b>
+                        </button>
+                    </li>
+                    <li class="gorro-card">
+                        <button class="gorro-card-trigger" type="button" data-gorro-open
+                            data-gorro-name="Gorro navideño Bastones" data-gorro-image="../img/gorro26.jpeg"
+                            aria-label="Ver detalle de Gorro navideño Bastones">
+                            <span class="im"><img src="../img/gorro26.jpeg"
+                                    alt="Gorro navideño rojo con bastones de caramelo" loading="lazy"></span>
+                            <b>Gorro navideño Bastones</b>
+                        </button>
+                    </li>
+                    <li class="gorro-card">
+                        <button class="gorro-card-trigger" type="button" data-gorro-open
+                            data-gorro-name="Gorro navideño Festivo" data-gorro-image="../img/gorro27.jpeg"
+                            aria-label="Ver detalle de Gorro navideño Festivo">
+                            <span class="im"><img src="../img/gorro27.jpeg"
+                                    alt="Gorro azul con motivos navideños festivos" loading="lazy"></span>
+                            <b>Gorro navideño Festivo</b>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <dialog class="gorro-dialog" id="gorro-dialog" aria-labelledby="gorro-dialog-title"
+            aria-describedby="gorro-dialog-description">
+            <button class="gorro-dialog-close" type="button" data-gorro-close aria-label="Cerrar"
+                autofocus>&times;</button>
+            <div class="gorro-dialog-content">
+                <img class="gorro-dialog-image" data-gorro-dialog-image alt="">
+                <div class="gorro-dialog-info">
+                    <h2 id="gorro-dialog-title" data-gorro-dialog-title></h2>
+                    <p id="gorro-dialog-description">Selecciona una sucursal para realizar tu pedido:</p>
+                    <div class="city-whatsapp-actions" aria-label="Elegir sucursal para pedir">
+                        <a class="btn" data-gorro-city="Portoviejo" target="_blank" rel="noopener">Portoviejo</a>
+                        <a class="btn" data-gorro-city="Manta" target="_blank" rel="noopener">Manta</a>
+                        <a class="btn" data-gorro-city="Guayaquil" target="_blank" rel="noopener">Guayaquil</a>
+                    </div>
+                </div>
+            </div>
+        </dialog>
     </main>
     <script src="../js/app.js" defer></script>
 </body>
